@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+<h1>Inicio de sesión</h1>
+<form method="post">
+    <label>Ingrese un nombre</label><br>
+    <input type="text" name="nombre"><br><br>
+
+    <label>Ingrese tu contraseña</label><br>
+    <input type="password" name="contraseña"><br><br>
+
+    <button>Verificar</button>
+
+</form>
+
+{% if resultado is not none %}
+    <h2>{{ resultado }}</h2>
+{% endif %}
+{% if mensaje is not none %}
+    <h2>{{ mensaje }}</h2>
+{% endif %}
+
+<a href="/">Volver al menú</a>
+</body>
+</html>

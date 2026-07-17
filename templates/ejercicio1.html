@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo de compras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+<h1>Completa el siguiente formulario<h2>
+</h2>Revisaremos tu descuento y tu pago final</h1>
+
+<form method="post">
+    <label>Nombre</label><br>
+    <input type="text" name="nombre"><br><br>
+
+    <label>Edad</label><br>
+    <input type="number" name="edad"><br><br>
+
+    <label>Tarros de pintura que quieres comprar</label><br>
+    <input type="number" name="cantidad_tarro"><br><br>
+
+    <button type="submit">Calcular</button>
+</form>
+
+{% if nombre %}
+    <h2>Resultado</h2>
+
+    <p>Nombre: {{ nombre }}</p>
+    <p>Total sin descuento: ${{ totalsdcto }}</p>
+    <p>Descuento: ${{ descuento }}</p>
+    <p>Total a pagar: ${{ descuentofinal }}</p>
+{% endif %}
+
+<br>
+<a href="/">Volver al menú</a>
+</body>
+</html>
